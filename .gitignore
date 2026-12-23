@@ -1,0 +1,35 @@
+# Secrets: never commit
+.env
+.env.*
+
+# No data in the repo: data/README.md explains how the scripts rebuild it
+data/*
+!data/README.md
+outputs/
+
+# Article build: only the data scripts (01 to 06) and the built index.html are published
+src/*
+!src/01_fetch.py
+!src/02_clean.py
+!src/03_prices.py
+!src/04_metrics.py
+!src/05_descriptives.py
+!src/06_checks.py
+run_all.py
+environment.yml
+
+# Local tooling
+.claude/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
