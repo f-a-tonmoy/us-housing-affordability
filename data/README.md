@@ -111,7 +111,7 @@ CENSUS_API_KEY=your_key_here
 A fresh rebuild must reproduce these (ACS and past rates are final):
 
 - U.S. 2025: median value **$371,100**, median household income **$84,780**, 30-year rate
-  **6.60%** (annual mean of 53 weekly readings), payment share **37.6%** ($2,658 a month).
+  **6.60%** (annual mean of 53 weekly readings), payment share **37.62%** ($2,658 a month).
 - U.S. 2005: median value $167,500, median household income $46,242.
 - 2025 state extremes: value $901,500 (Hawaii) to $176,300 (West Virginia); household income
   $59,346 (Mississippi) to $107,797 (New Jersey); DC, not a state, is at $109,505.
@@ -175,6 +175,15 @@ A fresh rebuild must reproduce these (ACS and past rates are final):
 - **The payment formula** is checked against a known value ($100,000 at 6% for 30 years =
   $599.55 a month), and payment-share rankings must equal price-to-income rankings exactly when
   every state is given the national tax rate.
-- **Cross-checks** (`src/06_checks.py`): each extreme-state claim is recomputed with inputs at the
+- **Cross-checks** (`src/06_checks.py`): each result for the highest and lowest states is recalculated with inputs at the
   edge of their margin of error, with FHFA sale prices, with owner income and with ACS 5-year
   estimates; the script writes the results to `outputs/step6_checks.csv` (gitignored).
+  - Covered: the top and bottom three states on each measure (eight for the payment share since 2006),
+    plus any state more than two standard deviations from the mean.
+  - A state passes if it stays in the top or bottom five for a level, ten for a change, or three for the gap between a state's two rankings.
+  - Did not hold (10): price-to-income changes for ND (since 2005), TN and VT (since 2015), and VT and NY (since
+    2012); payment-share changes since 2006 for WY, RI and NY; ND against renter income; AR's gap between rankings.
+  - Held in enough to keep, but not all (6): payment-share changes since 2006 for CO, NC and NV; KS price-to-income;
+    UT new buyers against owners; WV against renter income.
+  - Not recalculated: DC, the ranking on sale prices, rank changes since 2006, the smaller changes in Florida and
+    Arizona, and the state gaps between owners' estimates and sale prices (including 2006-2011).

@@ -1,6 +1,6 @@
 # Why Buying a Home Got So Much Harder
 
-A data story on U.S. housing affordability, state by state, **2005 to 2025**. It turns each state's
+A data analysis of U.S. housing affordability, state by state, **2005 to 2025**. It turns each state's
 median home into a monthly mortgage payment at that year's interest rate, then measures that payment
 against the median household's income: the **payment share**.
 
@@ -17,20 +17,20 @@ data. The page-building code is not included.
 
 | Stat | Number |
 |---|---|
-| Payment share, U.S., 2025 | **37.6%** ($2,658 a month; 10% down) |
-| Its jump from 2021 to 2023, while the 30-year rate went from 2.96% to 6.81% | **+50%** (25.5% → 38.3%) |
-| States where it is higher than in 2006, near the housing bubble's peak | **40 of 50** (U.S.: 32.5% → 37.6%) |
-| States where it is above 30% | **40** in 2025, against **9** in 2019 and **13** in 2021 |
-| Part of its rise since 2019 that comes from higher rates (log terms) | **59%** (82% since 2021; 10% since 2006) |
-| 2025 payment share if rates had stayed at their 2019 level | **29.8%**, with 19 states above 30% |
+| Payment share, U.S., 2025 | **37.62%** ($2,658 a month; 10% down) |
+| Rise in the payment share from 2021 to 2023, while the 30-year rate went from 2.96% to 6.81% | **+50%** (25.52% → 38.28%) |
+| States where the payment share is higher than in 2006, near the housing bubble's peak | **40 of 50** (U.S.: 32.51% → 37.62%) |
+| States where the payment share is above 30% | **40** in 2025, against **9** in 2019 and **13** in 2021 |
+| How much of the payment share's rise since 2019 comes from higher mortgage rates | **59%** (82% since 2021; 10% since 2006) |
+| Payment share in 2025 if mortgage rates had stayed at their 2019 level | **29.84%**, with 19 states above 30% |
 | Home price divided by income, U.S. | **3.33** (2013) → **4.42** (2024) |
 | States where a new buyer pays more each month than the typical owner with a mortgage | **46** in 2025, against **1** in 2012 |
-| Payment on the median home as a share of median renter income | **56%** (40% in 2019); above half in 35 states |
-| Biggest rises since 2006 that passed every cross-check | **Utah +14.8**, Montana +14.2, Idaho +12.2 points; California fell 12.5 |
+| Payment on the median home as a share of median renter income | **55.91%** (39.56% in 2019); above half in 35 states |
+| Among the biggest rises in the payment share since 2006, in percentage points | **Utah +14.8**, Montana +14.2, Idaho +12.2; California fell 12.5 |
 
 The article also covers:
 
-- **The state ranking.** In 2025 the payment share runs from 68.3% in Hawaii to 23.6% in West Virginia.
+- **The state ranking.** In 2025 the payment share runs from 68.32% in Hawaii to 23.59% in West Virginia.
   The top is still mostly coastal, but Montana, Utah, Idaho and Tennessee have climbed 11 to 15 places
   since 2006.
 - **A self-correction.** On owners' estimates, North Dakota had the 3rd-largest rise in price-to-income
@@ -51,10 +51,9 @@ The article also covers:
 - **2020** has no standard ACS 1-year release, so its values are estimated and marked as such.
 - **DC** is shown but never counted or ranked with the 50 states.
 - **Price, income, rate and tax effects** come from an exact split in logs.
-- **Cross-checks:** 61 claims about extreme states were recomputed up to four ways: margins of error,
-  FHFA sale prices, owner income and ACS 5-year estimates. A claim stands if it passes at least two; a
-  claim about change over time must also pass the sale-price check. 45 passed every check, 6 passed
-  enough and 10 were dropped.
+- **Double-checking:** the results for the highest and lowest states were recalculated with other data, such as
+  sale prices and five-year Census averages. [The data notes](data/README.md#checks-the-pipeline-runs) list
+  which ones did not hold up.
 
 Variables, columns and source quirks are in [data/README.md](data/README.md).
 
@@ -79,7 +78,7 @@ src/
   03_prices.py            compare owners' estimates with sale prices; estimate 2020
   04_metrics.py           price-to-income, payment share, new-buyer and renter measures
   05_descriptives.py      rankings, growth gaps, the price/income/rate/tax split
-  06_checks.py            cross-check the extreme-state claims
+  06_checks.py            recheck the highest and lowest states
 reports/hero-image.png    README and link-preview image
 requirements.txt          Python dependencies
 ```
@@ -111,9 +110,11 @@ the 2026 scenario.
 
 ---
 
-## License
+## License and credits
 
-The code is released as-is for portfolio and educational use. The data come from the U.S. Census Bureau,
-FHFA, the Bureau of Labor Statistics and Freddie Mac (the last two via FRED). The embedded fonts, IBM Plex
-Sans (© IBM Corp.) and Spectral (© The Spectral Project Authors), are under the SIL Open Font License 1.1;
-plotly.js is under the MIT License.
+- **Code:** you are welcome to use it for learning and personal projects. It comes with no warranty.
+- **Data:** U.S. Census Bureau, FHFA, Bureau of Labor Statistics and Freddie Mac. The last two were downloaded
+  from FRED.
+- **Fonts:** IBM Plex Sans (© IBM Corp.) and Spectral (© The Spectral Project Authors), under the SIL Open Font
+  License 1.1.
+- **Charts:** Plotly.js, under the MIT License.
