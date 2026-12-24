@@ -15,8 +15,8 @@ src/*
 !src/04_metrics.py
 !src/05_descriptives.py
 !src/06_checks.py
-run_all.py
 environment.yml
+ARTICLE_GUIDE.md
 
 # Local tooling
 .claude/

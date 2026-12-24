@@ -725,7 +725,7 @@ function hideTiles(id) {
 function renderCharts() {
   // narrow screens: the tile map keeps state codes only (values stay in the hover and the table)
   if (window.innerWidth < 700) {
-    CH['c-over30'].layout.annotations.forEach(function (a) { a.font.size = 8.5; });   // 21 bar labels side by side
+    CH['c-over30'].layout.annotations.forEach(function (a) { a.font.size = 8; });   // 21 bar labels side by side
     var m = CH['c-map'].layout;
     m.annotations = m.annotations.filter(function (a) { return a.text.slice(-1) !== '%'; });
     m.annotations.forEach(function (a) { a.font.size = 8; a.y = a.y - 0.12; });
